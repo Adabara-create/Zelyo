@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zelyo – Home</title>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= HOME SCREEN ================= -->
+  <section class="screen active">
+
+    <div class="top-bar">
+      <div class="avatar">
+        <i class="fa fa-user"></i>
+      </div>
+
+      <div class="avatar">
+        <i class="fa fa-bell"></i>
+      </div>
+    </div>
+
+    <div class="atm-card">
+      <p class="label">Total Amount</p>
+      <h2 class="amount">₦1,250,000.00</h2>
+    </div>
+
+    <div class="section-header">
+      <h3>Recent Transactions</h3>
+      <a href="#">See all</a>
+    </div>
+
+    <div class="transaction-list">
+
+      <div class="transaction-item">
+        <div class="icon success">
+          <i class="fa fa-arrow-down"></i>
+        </div>
+        <div class="info">
+          <p class="title">iPhone 13 Purchase</p>
+          <p class="date">Completed</p>
+        </div>
+        <p class="price">₦450,000</p>
+      </div>
+
+      <div class="transaction-item">
+        <div class="icon pending">
+          <i class="fa fa-clock"></i>
+        </div>
+        <div class="info">
+          <p class="title">Website Design</p>
+          <p class="date">In escrow</p>
+        </div>
+        <p class="price">₦300,000</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TRANSACTION SCREEN ================= -->
+  <section class="screen">
+
+    <h2 class="screen-title">Create Transaction</h2>
+
+    <div class="input-group">
+      <i class="fa fa-box"></i>
+      <input type="text" placeholder="Product name" />
+    </div>
+
+    <div class="input-group">
+      <i class="fa fa-user"></i>
+      <input type="text" placeholder="Seller's name" />
+    </div>
+
+    <div class="input-group">
+      <i class="fa fa-naira-sign"></i>
+      <input type="number" placeholder="Amount" />
+    </div>
+
+    <select class="select-box">
+      <option>Delivery method</option>
+      <option>Physical item</option>
+      <option>Digital product</option>
+      <option>Service</option>
+    </select>
+
+    <div class="upload-box">
+      <i class="fa fa-image"></i>
+      <p>Upload product image</p>
+    </div>
+
+    <button class="btn-primary">Generate Link</button>
+
+    <p class="note">
+      Inspection is completed within 5 days.
+    </p>
+
+    <div class="summary-card">
+      <h3>Transaction Summary</h3>
+      <p>Product: iPhone 13</p>
+      <p>Seller: John Doe</p>
+      <p>Amount: ₦450,000</p>
+
+      <button class="btn-outline">
+        Generate Secure Link
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ================= PROFILE SCREEN ================= -->
+  <section class="screen">
+
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <i class="fa fa-user"></i>
+      </div>
+      <h3>Ameen Ibrahim</h3>
+      <p class="verified">Zelyo Verified</p>
+    </div>
+
+    <div class="profile-card">
+      <p><i class="fa fa-shield"></i> Security Settings</p>
+      <p><i class="fa fa-wallet"></i> Payment Methods</p>
+      <p><i class="fa fa-clock"></i> Transaction History</p>
+      <p><i class="fa fa-right-from-bracket"></i> Logout</p>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-screen="0">
+    <i class="fa fa-house"></i>
+    <span>Home</span>
+  </button>
+
+  <button class="nav-item" data-screen="1">
+    <i class="fa fa-exchange-alt"></i>
+    <span>Transactions</span>
+  </button>
+
+  <button class="nav-item" data-screen="2">
+    <i class="fa fa-user"></i>
+    <span>Profile</span>
+  </button>
+</nav>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+  const navItems = document.querySelectorAll(".nav-item");
+  const screens = document.querySelectorAll(".screen");
+
+  navItems.forEach((item, index) => {
+    item.addEventListener("click", () => {
+      // Remove active states
+      navItems.forEach(btn => btn.classList.remove("active"));
+      screens.forEach(screen => screen.classList.remove("active"));
+
+      // Activate clicked
+      item.classList.add("active");
+      screens[index].classList.add("active");
+    });
+  });
+</script>
+
+</body>
+</html>
